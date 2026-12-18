@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>CART3R TOP-UP | Game Credits</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">DEMO STORE · No real payment is collected</div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CART3R<span class="red"> TOP-UP</span><small>GAME CREDIT STORE</small></span></a>
+    <nav><a href="#games">Games</a><a href="#how">How it works</a><a href="#orders">My orders</a></nav>
+    <div class="top-actions">
+      <button class="ghost" id="adminOpen">Admin</button>
+      <button class="cart-btn" id="cartOpen">Cart <b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> FAST · SIMPLE · DEMO CHECKOUT</div>
+        <h1>POWER UP<br>YOUR <span class="red">GAME.</span></h1>
+        <p>Choose a game, select a top-up package and create a demo order. Real ABA KHQR payments are not enabled.</p>
+        <a class="primary-link" href="#games">Explore packages <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-label="Gaming controller illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="controller">⌁</div>
+        <div class="hero-tag tag-one">MLBB <b>DIAMONDS</b></div>
+        <div class="hero-tag tag-two">PUBG <b>UC</b></div>
+        <div class="hero-tag tag-three">FREE FIRE <b>DIAMONDS</b></div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><b>03</b><span>GAMES</span></div><div><b>DEMO</b><span>CHECKOUT</span></div><div><b>ABA</b><span>KHQR UI PREVIEW</span></div><div><b>24/7</b><span>ORDER FORM</span></div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="section-heading"><div><div class="eyebrow">PICK YOUR BATTLE</div><h2>Game <span class="red">packages</span></h2></div><div class="search-wrap"><span>⌕</span><input id="search" placeholder="Search packages..." aria-label="Search packages"></div></div>
+      <div class="tabs" id="gameTabs">
+        <button class="tab active" data-game="all">All games</button>
+        <button class="tab" data-game="mlbb">Mobile Legends</button>
+        <button class="tab" data-game="freefire">Free Fire</button>
+        <button class="tab" data-game="pubg">PUBG Mobile</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="how section" id="how">
+      <div class="eyebrow">THREE SIMPLE STEPS</div><h2>How it <span class="red">works</span></h2>
+      <div class="steps">
+        <article><span>01</span><h3>Select a package</h3><p>Choose your game and the credit package you want.</p></article>
+        <article><span>02</span><h3>Enter player details</h3><p>Provide the required Player ID and server information.</p></article>
+        <article><span>03</span><h3>Create demo order</h3><p>Review the order. No money is charged in this demo.</p></article>
+      </div>
+    </section>
+
+    <section class="section orders-section" id="orders">
+      <div class="section-heading"><div><div class="eyebrow">LOCAL DEMO HISTORY</div><h2>My <span class="red">orders</span></h2></div><button class="ghost" id="refreshOrders">Refresh</button></div>
+      <div id="myOrders" class="orders-list"><p class="muted">No orders yet. Your demo orders will appear here on this device.</p></div>
+    </section>
+  </main>
+
+  <footer><div class="brand"><span class="brand-mark">C</span><span>CART3R<span class="red"> TOP-UP</span><small>GAME CREDIT STORE</small></span></div><p>Demo storefront for development and testing.</p><small>© 2026 CART3R TOP-UP · Not affiliated with game publishers.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><div><div class="eyebrow">YOUR SELECTION</div><h2>Shopping cart</h2></div><button class="icon-btn" data-close>×</button></div>
+    <div id="cartItems" class="cart-items"><p class="muted">Your cart is empty.</p></div>
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+    <button class="primary full" id="checkoutOpen">Continue to checkout</button>
+  </aside>
+
+  <section class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-head"><div><div class="eyebrow">DEMO ORDER FORM</div><h2 id="checkoutTitle">Player details</h2></div><button class="icon-btn" data-close>×</button></div>
+    <form id="checkoutForm">
+      <label>Game <select id="gameSelect" required></select></label>
+      <label>Player ID <input id="playerId" required maxlength="40" placeholder="Enter your in-game ID"></label>
+      <label id="serverLabel">Server / Zone ID <input id="serverId" maxlength="20" placeholder="Enter server or zone ID (if applicable)"></label>
+      <label>Contact (optional) <input id="contact" maxlength="80" placeholder="Email or Telegram username"></label>
+      <div class="summary-box"><div><span>Package</span><b id="summaryPackage">—</b></div><div><span>Amount</span><b id="summaryPrice">$0.00</b></div></div>
+      <div class="notice"><b>ABA KHQR preview only</b><p>This demo does not generate a valid KHQR, accept transfers, verify payments or deliver game credits. Do not transfer money.</p></div>
+      <button class="primary full" type="submit">Create demo order</button>
+    </form>
+  </section>
+
+  <section class="modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+    <div class="modal-head"><div><div class="eyebrow">PAYMENT INTERFACE PREVIEW</div><h2 id="paymentTitle">ABA KHQR</h2></div><button class="icon-btn" data-close>×</button></div>
+    <div class="khqr-card"><div class="khqr-brand">ABA <span>PAY</span></div><div class="qr-placeholder"><div class="qr-cross">▦</div><b>KHQR PREVIEW</b><small>NOT A REAL PAYMENT QR</small></div><p>QR payment integration is disabled in this build.</p></div>
+    <div class="notice"><b>Demo order created</b><p id="createdOrderText">Your order has been saved locally for preview only.</p></div>
+    <button class="primary full" data-close>Done</button>
+  </section>
+
+  <section class="modal admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-head"><div><div class="eyebrow">LOCAL DEVELOPMENT VIEW</div><h2 id="adminTitle">Admin dashboard</h2></div><button class="icon-btn" data-close>×</button></div>
+    <div class="notice warning"><b>Not secure for production</b><p>This admin panel is a local demo. It has no real login or server-side access control. Anyone using this browser can open it.</p></div>
+    <div class="admin-stats"><div><b id="adminOrderCount">0</b><span>Orders</span></div><div><b id="adminRevenue">$0.00</b><span>Demo order value</span></div><div><b>DEMO</b><span>Payment status</span></div></div>
+    <div class="admin-toolbar"><h3>Recent orders</h3><button class="ghost" id="exportOrders">Export CSV</button></div>
+    <div id="adminOrders" class="orders-list"><p class="muted">No demo orders yet.</p></div>
+    <button class="danger full" id="clearOrders">Clear local demo orders</button>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
